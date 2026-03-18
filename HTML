@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Scientific Number Checker</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    text-align: center;
+    padding: 40px;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    width: 400px;
+    margin: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+input {
+    width: 80%;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.result {
+    margin-top: 20px;
+    font-weight: bold;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h2>Scientific Number Checker</h2>
+    
+    <input type="text" id="inputNumber" placeholder="e.g. 2.01 x 10^3">
+    <br>
+    <button onclick="checkNumber()">Run</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function isScientificNumber(str) {
+    let pattern = /^-?[1-9](\.\d+)?\s*[xX]\s*10\^-?\d+$/;
+    return pattern.test(str.trim());
+}
+
+function checkNumber() {
+    let input = document.getElementById("inputNumber").value;
+    let result = document.getElementById("result");
+
+    if (isScientificNumber(input)) {
+        result.innerHTML = "✅ Yes, it is a scientific number";
+        result.style.color = "green";
+    } else {
+        result.innerHTML = "❌ No, it is not a scientific number";
+        result.style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>
